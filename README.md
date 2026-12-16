@@ -1,16 +1,34 @@
-# React + Vite
+# Conhecimento Aberto (ODS 4) — MVP
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma digital web gratuita para compartilhamento e acesso a materiais educacionais, exercícios com gabarito e resolução de dúvidas entre professores e estudantes.
 
-Currently, two official plugins are available:
+Projeto acadêmico desenvolvido no curso de **Ciência da Computação da Universidade do Distrito Federal (UnDF)**, alinhado ao **Objetivo de Desenvolvimento Sustentável 4 (ODS 4 — Educação de Qualidade)** da ONU.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Objetivo do MVP
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Esta versão corresponde ao **Protótipo Funcional (MVP — Menção 3)** da plataforma, demonstrando o fluxo completo de navegação, autenticação por perfil e interação entre estudantes e professores utilizando dados simulados em memória.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Funcionalidades Contempladas (Dentro do Escopo)
+
+- **Página Inicial (`/`):** Apresentação da plataforma e atalhos para login/cadastro e biblioteca de materiais.
+- **Login e Cadastro (`/login`):** Acesso com seleção de perfil (**Estudante** ou **Professor**) e redirecionamento automático.
+- **Área de Materiais Educacionais (`/materiais`):** Organização por disciplina e categoria (Apostila, Resumo, Lista de Exercícios), barra de pesquisa em tempo real e simulação de download.
+- **Área do Estudante (`/estudante`):** Acesso rápido aos materiais, exercícios de fixação com visualização de gabarito e publicação de dúvidas por disciplina.
+- **Área do Professor (`/professor`):** Publicação de novos materiais didáticos, gerenciamento (exclusão) de conteúdos publicados e resposta às dúvidas enviadas pelos estudantes.
+
+### Itens Fora do Escopo do MVP
+Conforme definido no Plano de Gerenciamento do Projeto, não fazem parte desta entrega: aplicativo móvel nativo, assistente de inteligência artificial, correção automática de exercícios (mantendo-se apenas o gabarito), conferências ao vivo, análise de desempenho de alunos, recursos de monetização e recomendação inteligente.
+
+---
+
+## Tecnologias Utilizadas
+
+- **React** (construção da interface em componentes)
+- **Vite** (ambiente de desenvolvimento e empacotamento)
+- **React Router DOM** (`react-router-dom`) para navegação entre páginas (SPA)
+- **Context API** (`AppContext`) para gerenciamento de estado global e dados simulados (mocks)
+- **CSS3** com variáveis globais (`:root`) em paleta azul e branco
