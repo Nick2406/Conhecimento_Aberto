@@ -1,0 +1,37 @@
+.auth-pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--azul-claro) 0%, var(--branco) 100%);
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.auth-abas {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.auth-aba {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--branco);
+  color: var(--texto-suave);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-aba.ativa {
+  background-color: var(--azul-principal);
+  color: var(--branco);
+  border-color: var(--azul-principal);
+}

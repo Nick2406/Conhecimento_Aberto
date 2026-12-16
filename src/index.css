@@ -1,0 +1,151 @@
+/* 1. VARIÁVEIS GLOBAIS: mude as cores aqui e o site inteiro muda */
+:root {
+  --azul-principal: #1d4ed8;    /* Azul forte (botões e títulos) */
+  --azul-escuro: #1e3a8a;       /* Azul ao passar o mouse (hover) */
+  --azul-claro: #eff6ff;        /* Fundo suave azulado */
+  --branco: #ffffff;
+  --cinza-fundo: #f8fafc;
+  --cinza-borda: #cbd5e1;
+  --texto-escuro: #0f172a;
+  --texto-suave: #475569;
+  --vermelho: #dc2626;          /* Para botão de excluir */
+  --raio-borda: 8px;            /* Arredondamento padrão */
+}
+
+/* 2. RESET BÁSICO */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--cinza-fundo);
+  color: var(--texto-escuro);
+  line-height: 1.5;
+}
+
+/* 3. ESTRUTURA DE PÁGINAS E CARTÕES */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-borda);
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* 4. BOTÕES REUTILIZÁVEIS */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--raio-borda);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primario {
+  background-color: var(--azul-principal);
+  color: var(--branco);
+}
+
+.btn-primario:hover {
+  background-color: var(--azul-escuro);
+}
+
+.btn-secundario {
+  background-color: var(--azul-claro);
+  color: var(--azul-principal);
+  border: 1px solid var(--azul-principal);
+}
+
+.btn-secundario:hover {
+  background-color: #dbeafe;
+}
+
+.btn-perigo {
+  background-color: transparent;
+  color: var(--vermelho);
+  border: 1px solid var(--vermelho);
+}
+
+.btn-perigo:hover {
+  background-color: #fef2f2;
+}
+
+/* 5. FORMULÁRIOS E INPUTS */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-borda);
+  font-size: 1rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+/* 6. LINKS E TÍTULOS */
+h1, h2, h3 {
+  color: var(--azul-escuro);
+  margin-bottom: 12px;
+}
+
+a {
+  color: var(--azul-principal);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 7. AUXILIARES DE LAYOUT PARA AS OUTRAS PÁGINAS */
+.secao {
+  margin-top: 32px;
+}
+
+.acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap; /* Quebra linha automaticamente no celular */
+}
+
+.barra-filtros {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.grid-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.linha-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cinza-borda);
+}
