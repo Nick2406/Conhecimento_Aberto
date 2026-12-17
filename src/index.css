@@ -271,3 +271,121 @@ a.btn:hover {
   font-size: 0.9rem;
   font-weight: 500;
 }
+
+/* 10. ESTILOS DA HOME E DA BIBLIOTECA DE MATERIAIS */
+.hero {
+  background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-escuro) 100%);
+  color: var(--branco);
+  padding: 56px 32px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--branco);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  color: var(--branco);
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  color: #dbeafe;
+  max-width: 640px;
+  margin: 0 auto 28px;
+  font-size: 1.05rem;
+}
+
+.btn-outline-claro {
+  background-color: transparent;
+  color: var(--branco);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-outline-claro:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.grid-tres-colunas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-materiais {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 850px) {
+  .grid-tres-colunas,
+  .grid-materiais {
+    grid-template-columns: 1fr;
+  }
+}
+
+.icone-destaque {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--azul-claro);
+  color: var(--azul-principal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.disciplinas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chip-disciplina {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  color: var(--azul-escuro);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.chip-disciplina:hover {
+  background-color: var(--azul-claro);
+  border-color: var(--azul-principal);
+  text-decoration: none;
+}
+
+.card-material {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rodape {
+  margin-top: 48px;
+  padding: 20px 0;
+  border-top: 1px solid var(--cinza-borda);
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}

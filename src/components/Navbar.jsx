@@ -25,26 +25,32 @@ export default function Navbar() {
         </Link>
 
         <nav className="navbar-links">
-          <Link to="/" className={location.pathname === '/' ? 'ativo' : ''}>
+        <Link to="/" className={location.pathname === '/' ? 'ativo' : ''}>
             Início
-          </Link>
-          <Link to="/materiais" className={location.pathname === '/materiais' ? 'ativo' : ''}>
+        </Link>
+        <Link to="/materiais" className={location.pathname === '/materiais' ? 'ativo' : ''}>
             Materiais
-          </Link>
-          <Link to="/estudante" className={location.pathname === '/estudante' ? 'ativo' : ''}>
+        </Link>
+
+        {usuario?.perfil === 'estudante' && (
+            <Link to="/estudante" className={location.pathname === '/estudante' ? 'ativo' : ''}>
             Área do Estudante
-          </Link>
-          <Link to="/professor" className={location.pathname === '/professor' ? 'ativo' : ''}>
+            </Link>
+        )}
+
+        {usuario?.perfil === 'professor' && (
+            <Link to="/professor" className={location.pathname === '/professor' ? 'ativo' : ''}>
             Área do Professor
-          </Link>
+            </Link>
+        )}
         </nav>
 
         <div className="navbar-usuario">
           {usuario ? (
             <>
-              <span className="badge-perfil">
-                {usuario.nome} ({usuario.perfil})
-              </span>
+            <span className="badge-perfil">
+                {usuario.nome} ({usuario.disciplina ? `${usuario.perfil} • ${usuario.disciplina}` : usuario.perfil})
+            </span>
               <button onClick={handleSair} className="btn btn-perigo" style={{ padding: '6px 12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <LogOut size={16} /> Sair
               </button>
