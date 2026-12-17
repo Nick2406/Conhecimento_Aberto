@@ -35,3 +35,15 @@
   color: var(--branco);
   border-color: var(--azul-principal);
 }
+
+.auth-icone {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: var(--azul-claro);
+  color: var(--azul-principal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

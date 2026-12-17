@@ -26,7 +26,7 @@ const DUVIDAS_INICIAIS = [
     id: 1,
     aluno: 'Lucas',
     disciplina: 'Matemática',
-    pergunta: 'Como calcular o delta?',
+    pergunta: 'Como resolver equações do 2º grau?',
     resposta: ''
   }
 ];
@@ -78,8 +78,12 @@ export function AppProvider({ children }) {
     salvarDados(CHAVE_DUVIDAS, duvidas);
   }, [duvidas]);
 
-  function login(nome, perfil) {
-    setUsuario({ nome, perfil });
+  function login(nome, perfil, disciplina = null) {
+    setUsuario({
+      nome,
+      perfil,
+      disciplina: perfil === 'professor' ? disciplina : null
+    });
   }
 
   function logout() {
@@ -91,7 +95,14 @@ export function AppProvider({ children }) {
   }
 
   function removerMaterial(id) {
-    setMateriais((prev) => prev.filter((item) => item.id !== id));
+    setMateriais((prev) =>
+      prev.filter((item) => {
+        // Só permite excluir se for o id clicado E pertencer à disciplina do professor logado
+        const ehAlvo = item.id === id;
+        const mesmaDisciplina = item.disciplina === usuario?.disciplina;
+        return !(ehAlvo && mesmaDisciplina);
+      })
+    );
   }
 
   function adicionarDuvida(disciplina, pergunta) {
