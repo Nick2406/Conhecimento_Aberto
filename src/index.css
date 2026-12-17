@@ -149,3 +149,125 @@ a:hover {
   padding: 12px 0;
   border-bottom: 1px solid var(--cinza-borda);
 }
+
+/* 8. LAYOUT DE DASHBOARD E COMPONENTES PROFISSIONAIS */
+.container-largo {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.banner-topo {
+  background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-escuro) 100%);
+  color: var(--branco);
+  padding: 28px 32px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.banner-topo h2 {
+  color: var(--branco);
+  margin-bottom: 6px;
+}
+
+.banner-topo p {
+  color: #dbeafe;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* No celular ou tela menor, vira 1 coluna automaticamente */
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--azul-claro);
+  color: var(--azul-principal);
+}
+
+.badge-pendente {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-respondida {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.upload-box {
+  border: 2px dashed var(--cinza-borda);
+  border-radius: var(--raio-borda);
+  padding: 16px;
+  text-align: center;
+  background-color: var(--cinza-fundo);
+}
+
+/* 9. COMPLEMENTOS DO DASHBOARD (ESTUDANTE E REUTILIZÁVEIS) */
+.banner-topo-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-claro {
+  background-color: var(--branco);
+  color: var(--azul-escuro);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-claro:hover {
+  background-color: var(--azul-claro);
+}
+
+a.btn:hover {
+  text-decoration: none;
+}
+
+.subcard {
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-borda);
+  padding: 14px;
+  background-color: var(--branco);
+}
+
+.box-gabarito {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--raio-borda);
+  background-color: var(--azul-claro);
+  border-left: 4px solid var(--azul-principal);
+  color: var(--texto-escuro);
+  font-size: 0.92rem;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.aviso-sucesso {
+  padding: 10px 12px;
+  border-radius: var(--raio-borda);
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 0.9rem;
+  font-weight: 500;
+}

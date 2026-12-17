@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
+import Navbar from './components/Navbar';
 
 import Home from './pages/Home';
 import Auth from './pages/Auth';
@@ -11,6 +12,7 @@ export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
+      <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Auth />} />
