@@ -1,4 +1,4 @@
-import { createContext, useState, useContext } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 
 const AppContext = createContext();
 
@@ -21,16 +21,65 @@ const MATERIAIS_INICIAIS = [
   }
 ];
 
+const DUVIDAS_INICIAIS = [
+  {
+    id: 1,
+    aluno: 'Lucas',
+    disciplina: 'Matemática',
+    pergunta: 'Como calcular o delta?',
+    resposta: ''
+  }
+];
+
+// Chaves usadas no localStorage (o prefixo "ca_" evita conflito com outros projetos)
+const CHAVE_USUARIO = 'ca_usuario';
+const CHAVE_MATERIAIS = 'ca_materiais';
+const CHAVE_DUVIDAS = 'ca_duvidas';
+
+// Lê do localStorage e converte de texto (JSON) de volta para objeto/array
+function carregarDados(chave, valorPadrao) {
+  try {
+    const salvo = localStorage.getItem(chave);
+    return salvo !== null ? JSON.parse(salvo) : valorPadrao;
+  } catch {
+    return valorPadrao;
+  }
+}
+
+// Converte para texto (JSON) e salva no localStorage (ou apaga se for null)
+function salvarDados(chave, valor) {
+  try {
+    if (valor === null) {
+      localStorage.removeItem(chave);
+    } else {
+      localStorage.setItem(chave, JSON.stringify(valor));
+    }
+  } catch {
+    // Evita quebra caso o navegador bloqueie o armazenamento local
+  }
+}
+
 export function AppProvider({ children }) {
-  // useState cria uma "memória" que, quando muda, atualiza a tela automaticamente
-  const [usuario, setUsuario] = useState(null);
-  const [materiais, setMateriais] = useState(MATERIAIS_INICIAIS);
-  const [duvidas, setDuvidas] = useState([
-    { id: 1, aluno: 'Lucas', disciplina: 'Matemática', pergunta: 'Como calcular o delta?', resposta: '' }
-  ]);
+  // Passar uma função () => ... faz a leitura rodar apenas uma vez, ao abrir o app
+  const [usuario, setUsuario] = useState(() => carregarDados(CHAVE_USUARIO, null));
+  const [materiais, setMateriais] = useState(() => carregarDados(CHAVE_MATERIAIS, MATERIAIS_INICIAIS));
+  const [duvidas, setDuvidas] = useState(() => carregarDados(CHAVE_DUVIDAS, DUVIDAS_INICIAIS));
+
+  // Sempre que um estado muda, o useEffect atualiza o localStorage automaticamente
+  useEffect(() => {
+    salvarDados(CHAVE_USUARIO, usuario);
+  }, [usuario]);
+
+  useEffect(() => {
+    salvarDados(CHAVE_MATERIAIS, materiais);
+  }, [materiais]);
+
+  useEffect(() => {
+    salvarDados(CHAVE_DUVIDAS, duvidas);
+  }, [duvidas]);
 
   function login(nome, perfil) {
-    setUsuario({ nome, perfil }); // perfil será 'estudante' ou 'professor'
+    setUsuario({ nome, perfil });
   }
 
   function logout() {
@@ -38,13 +87,11 @@ export function AppProvider({ children }) {
   }
 
   function adicionarMaterial(novoMaterial) {
-    // O operador "..." (spread) copia a lista antiga e adiciona o novo item no final
-    setMateriais([...materiais, { ...novoMaterial, id: Date.now() }]);
+    setMateriais((prev) => [...prev, { ...novoMaterial, id: Date.now() }]);
   }
 
   function removerMaterial(id) {
-    // .filter() cria uma nova lista mantendo apenas os itens com id diferente do excluído
-    setMateriais(materiais.filter((item) => item.id !== id));
+    setMateriais((prev) => prev.filter((item) => item.id !== id));
   }
 
   function adicionarDuvida(disciplina, pergunta) {
@@ -55,12 +102,12 @@ export function AppProvider({ children }) {
       pergunta,
       resposta: ''
     };
-    setDuvidas([...duvidas, nova]);
+    setDuvidas((prev) => [...prev, nova]);
   }
 
   function responderDuvida(id, resposta) {
-    setDuvidas(
-      duvidas.map((d) => (d.id === id ? { ...d, resposta } : d))
+    setDuvidas((prev) =>
+      prev.map((d) => (d.id === id ? { ...d, resposta } : d))
     );
   }
 
@@ -77,7 +124,6 @@ export function AppProvider({ children }) {
   );
 }
 
-// Hook personalizado para facilitar o uso nas páginas
 // eslint-disable-next-line react-refresh/only-export-components
 export function useApp() {
   return useContext(AppContext);
